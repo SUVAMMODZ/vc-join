@@ -4,16 +4,21 @@ import threading
 from flask import Flask
 from aytgcalls import AyClient, AyCreds
 
-# ================= CONFIG (Render Environment Variables se padhega) =================
+# .env file load karein (local testing ke liye)
+from dotenv import load_dotenv
+load_dotenv()
+
+# ================= CONFIG =================
 API_ID = int(os.environ.get("API_ID", 0))
 API_HASH = os.environ.get("API_HASH", "")
 STRING_SESSION = os.environ.get("STRING_SESSION", "")
 TARGET_CHAT_ID = int(os.environ.get("TARGET_CHAT_ID", -1004441985121))
 
-# Library ke liye environment variables set karna
 os.environ["API_ID"] = str(API_ID)
 os.environ["API_HASH"] = API_HASH
 os.environ["STRING_SESSION"] = STRING_SESSION
+
+# ... baaki code same rahega
 
 # ================= Flask Health Check (Render ke liye zaroori) =================
 app = Flask(__name__)
